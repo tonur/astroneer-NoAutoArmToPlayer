@@ -1,0 +1,24 @@
+# Build outputs
+output/
+**/bin/
+**/obj/
+
+# Downloaded tools (repak)
+tools/
+
+# Extracted game files
+game-files/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.log
