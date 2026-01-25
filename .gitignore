@@ -1,12 +1,13 @@
-# Build outputs
-output/
+# Build intermediates
 **/bin/
 **/obj/
 
-# Downloaded tools (repak)
+output/
+
+# Downloaded tools (repak) - users download via setup script
 tools/
 
-# Extracted game files
+# Extracted game files (too large, users extract themselves)
 game-files/
 
 # IDE
@@ -22,3 +23,6 @@ Thumbs.db
 # Temporary
 *.tmp
 *.log
+
+# JSON dumps
+*_dump.json

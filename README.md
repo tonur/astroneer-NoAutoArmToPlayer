@@ -1,87 +1,97 @@
 # NoAutoArmToPlayer
 
-An Astroneer mod that prevents Auto Arms from inserting items into player inventory slots.
+A pak mod for Astroneer that prevents Auto Arms from depositing items into player inventory slots.
 
-## Current Status
+## What It Does
 
-**Partially Working:**
-- Backpack Aux slots (shoulder slots) - Auto Arms are blocked
-- Backpack Item Slots 1-8 - NOT YET BLOCKED (see modding-findings.md)
-- Terrain Tool slots - NOT YET BLOCKED
+Blocks Auto Arms from depositing items into:
+- **Backpack Item Slots 1-8**
+- **Backpack Aux Slots** (shoulders)
+- **Terrain Tool Augment Slots 1-3**
 
-## Requirements
+Auto Arms can still pick up items from these slots - only deposits are blocked.
 
-- .NET 10.0 SDK (or modify UAssetTool.csproj for your version)
-- Git (for submodules)
-- Linux (scripts are bash-based)
-- Astroneer (Steam version)
+## Installation
 
-## Quick Start
+1. Download `NoAutoArmToPlayer_P.pak` from the [Releases](../../releases) page
+2. Copy to your Astroneer Paks folder:
+   - **Windows**: `C:\Program Files (x86)\Steam\steamapps\common\ASTRONEER\Astro\Content\Paks\`
+   - **Linux**: `~/.steam/steam/steamapps/common/ASTRONEER/Astro/Content/Paks/`
+3. Launch the game
+
+To uninstall, simply delete the pak file.
+
+## Building From Source
+
+### Prerequisites
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download) or later
+- Git
+
+### Build
 
 ```bash
-# 1. Clone with submodules
-git clone --recursive <repo-url>
+# Clone with submodules
+git clone --recursive https://github.com/user/NoAutoArmToPlayer.git
 cd NoAutoArmToPlayer
 
-# 2. Set up dependencies (downloads repak, initializes submodules)
-./scripts/setup.sh
+# Build (handles setup, extraction, and packing automatically)
+./scripts/build.sh      # Linux/macOS
+.\scripts\build.ps1     # Windows
+```
 
-# 3. Extract game files (only needed once)
-./scripts/extract-game-files.sh
+That's it! The script will:
+1. Download `repak` if not present
+2. Initialize git submodules if needed
+3. Extract game files if not already extracted
+4. Build the mod and pack it to `output/NoAutoArmToPlayer_P.pak`
+5. Install to your game's Paks directory
 
-# 4. Build the mod
+### Custom Game Path
+
+If Astroneer is not in the default Steam location:
+
+```bash
+# Linux/macOS
+export ASTRONEER_PAKS="/path/to/ASTRONEER/Astro/Content/Paks"
 ./scripts/build.sh
 
-# 5. Build and install directly to game
-./scripts/build.sh --install
+# Windows
+$env:ASTRONEER_PAKS = "D:\Games\ASTRONEER\Astro\Content\Paks"
+.\scripts\build.ps1
 ```
+
+## How It Works
+
+The mod modifies two game assets:
+
+### BackpackRail.uasset
+Adds `AcceptInputItems = false` to Item Slot ChildSlotComponents and sets `bAcceptsInputItems = false` on Aux Slot FSlot structs.
+
+### SmallDeform.uasset (Terrain Tool)
+Adds `AcceptInputItems = false` to Augment Slot ChildSlotComponents.
+
+**Technical Note**: SmallDeform contains Kismet bytecode, requiring `SkipParsingBytecode` during loading to preserve the bytecode exactly. See the [experimentation docs](../experimentation/astroneer-code-dump/docs/bytecode-handling.md) for details.
 
 ## Project Structure
 
 ```
 NoAutoArmToPlayer/
-├── src/
-│   └── UAssetTool/          # C# tool for modifying .uasset files
-│       ├── Program.cs
-│       └── UAssetTool.csproj
-├── lib/
-│   └── UAssetAPI/           # Git submodule - UAsset parsing library
+├── src/UAssetTool/       # C# tool for modifying .uasset files and packing
+├── lib/UAssetAPI/        # Git submodule - UAsset parsing library
 ├── scripts/
-│   ├── setup.sh             # Download dependencies & init submodules
-│   ├── extract-game-files.sh # Extract game pak files
-│   └── build.sh             # Build the mod
-├── lua/                     # Lua mod scripts (experimental)
-│   └── main.lua
-├── tools/                   # Downloaded tools (repak) - gitignored
-├── game-files/              # Extracted game files - gitignored
-├── output/                  # Built mod files - gitignored
-├── modding-findings.md      # Technical findings
-└── README.md
+│   ├── build.sh          # Linux/macOS build script
+│   └── build.ps1         # Windows build script
+├── tools/                # Downloaded tools (repak) - gitignored
+├── game-files/           # Extracted game files - gitignored
+└── output/               # Built mod pak
 ```
-
-## How It Works
-
-The mod modifies `BackpackRail.uasset` to set `bAcceptsInputItems = false` on player inventory slots. This property tells Auto Arms whether they can place items into a slot.
-
-### Technical Details
-
-See `modding-findings.md` for detailed technical findings about Astroneer's slot systems.
-
-## Configuration
-
-Set the `ASTRONEER_PAKS` environment variable to customize the game path:
-
-```bash
-export ASTRONEER_PAKS="/path/to/ASTRONEER/Astro/Content/Paks"
-```
-
-Default: `/mnt/ssd/SteamLibrary/steamapps/common/ASTRONEER/Astro/Content/Paks`
-
-## Dependencies
-
-- [UAssetAPI](https://github.com/atenfyr/UAssetAPI) - included as git submodule
-- [repak](https://github.com/trumank/repak) - downloaded by setup script
 
 ## License
 
-This is a fan-made mod for Astroneer. Astroneer is developed by System Era Softworks.
+MIT License - See LICENSE file.
+
+## Credits
+
+- [UAssetAPI](https://github.com/atenfyr/UAssetAPI) by atenfyr - UAsset parsing library
+- [repak](https://github.com/trumank/repak) by trumank - Pak file tool
+- Astroneer is developed by System Era Softworks
