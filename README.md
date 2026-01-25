@@ -1,6 +1,6 @@
 # NoAutoArmToPlayer
 
-A pak mod for Astroneer that prevents Auto Arms from depositing items into player inventory slots.
+A pak mod for ASTRONEER that prevents Auto Arms from depositing items into player inventory slots.
 
 ## What It Does
 
@@ -14,7 +14,7 @@ Auto Arms can still pick up items from these slots - only deposits are blocked.
 ## Installation
 
 1. Download `NoAutoArmToPlayer_P.pak` from the [Releases](../../releases) page
-2. Copy to your Astroneer Paks folder:
+2. Copy to your ASTRONEER Paks folder:
    - **Windows**: `C:\Program Files (x86)\Steam\steamapps\common\ASTRONEER\Astro\Content\Paks\`
    - **Linux**: `~/.steam/steam/steamapps/common/ASTRONEER/Astro/Content/Paks/`
 3. Launch the game
@@ -48,7 +48,7 @@ That's it! The script will:
 
 ### Custom Game Path
 
-If Astroneer is not in the default Steam location:
+If ASTRONEER is not in the default Steam location:
 
 ```bash
 # Linux/macOS
@@ -74,7 +74,7 @@ Adds `AcceptInputItems = false` to Augment Slot ChildSlotComponents.
 
 ## Project Structure
 
-```
+```structure
 NoAutoArmToPlayer/
 ├── src/UAssetTool/       # C# tool for modifying .uasset files and packing
 ├── lib/UAssetAPI/        # Git submodule - UAsset parsing library
@@ -86,6 +86,9 @@ NoAutoArmToPlayer/
 └── output/               # Built mod pak
 ```
 
+## Experimental findings
+All this code is made by trying various stuff out at the <https://github.com/tonur/astroneer-experimental-code-dump> repo.
+
 ## License
 
 MIT License - See LICENSE file.
@@ -94,4 +97,4 @@ MIT License - See LICENSE file.
 
 - [UAssetAPI](https://github.com/atenfyr/UAssetAPI) by atenfyr - UAsset parsing library
 - [repak](https://github.com/trumank/repak) by trumank - Pak file tool
-- Astroneer is developed by System Era Softworks
+- ASTRONEER is developed by System Era Softworks
