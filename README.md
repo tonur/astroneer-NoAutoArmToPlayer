@@ -2,6 +2,8 @@
 
 A pak mod for ASTRONEER that prevents Auto Arms from depositing items into player inventory slots.
 
+Nexus Mods link: [No Auto Arm To Player](https://www.nexusmods.com/astroneer/mods/161)
+
 ## What It Does
 
 Blocks Auto Arms from depositing items into:
